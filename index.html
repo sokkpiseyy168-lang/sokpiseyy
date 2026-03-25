@@ -1,0 +1,619 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Thokpisey — Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+
+  <style>
+    /* ── CSS Variables ── */
+    :root {
+      --accent: #2e2065;
+      --accent2: #c084fc;
+      --bg: #360233;
+      --surface: #16161e;
+      --surface2: #1e1e2a;
+      --border: rgba(255,255,255,0.07);
+      --text: #acace4;
+      --muted: #8888a8;
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    /* ── Base ── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    h1,h2,h3,h4,h5,h6 { font-family: var(--font-head); }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: rgba(14,14,18,0.85) !important;
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+    }
+    .navbar-brand {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--text) !important;
+    }
+    .navbar-brand span { color: var(--accent); }
+    .nav-link {
+      color: var(--muted) !important;
+      font-weight: 500;
+      transition: color .2s;
+      padding: .4rem .9rem !important;
+    }
+    .nav-link:hover { color: var(--text) !important; }
+    .navbar-toggler { border-color: var(--border); }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.6)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 0 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 60% 40%, rgba(124,92,252,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(124,92,252,.12);
+      border: 1px solid rgba(124,92,252,.35);
+      color: var(--accent2);
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .35rem .9rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50%      { opacity:.5; transform:scale(1.4); }
+    }
+    .hero-title {
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title .highlight {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc {
+      color: var(--muted);
+      font-size: 1.15rem;
+      max-width: 540px;
+      margin-bottom: 2.2rem;
+    }
+    /* ── BUTTONS ── */
+    .btn-primary-custom {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: .75rem 2rem;
+      border-radius: 8px;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: .95rem;
+      letter-spacing: .03em;
+      transition: background .2s, transform .15s, box-shadow .2s;
+    }
+    .btn-primary-custom:hover {
+      background: #6a4de0;
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(124,92,252,.35);
+    }
+    .btn-outline-custom {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: .75rem 2rem;
+      border-radius: 8px;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: .95rem;
+      letter-spacing: .03em;
+      transition: border-color .2s, color .2s, transform .15s;
+    }
+    .btn-outline-custom:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ── SECTION LABELS ── */
+    section { padding: 6rem 0; }
+    .section-label {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .5rem;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT ── */
+    .avatar-box {
+      width: 220px; height: 220px;
+      border-radius: 24px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      font-size: 5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin: 0 auto;
+    }
+    .avatar-badge {
+      position: absolute;
+      bottom: -12px; left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      background: var(--accent);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      padding: .3rem .85rem;
+      border-radius: 50px;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; }
+    .stat-num {
+      font-family: var(--font-head);
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .stat-label { font-size: .8rem; color: var(--muted); margin-top: .1rem; }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--surface); }
+    .skill-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: border-color .25s, transform .25s;
+      height: 100%;
+    }
+    .skill-card:hover {
+      border-color: rgba(124,92,252,.5);
+      transform: translateY(-4px);
+    }
+    .skill-icon { font-size: 1.8rem; margin-bottom: .7rem; }
+    .skill-name { font-family: var(--font-head); font-weight: 700; margin-bottom: .9rem; }
+    .skill-bar-track {
+      background: var(--surface2);
+      border-radius: 50px;
+      height: 6px;
+      margin-bottom: .5rem;
+      overflow: hidden;
+    }
+    .skill-bar-fill {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+    .skill-level { font-size: .78rem; color: var(--muted); }
+    /* ── PROJECTS ── */
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: border-color .25s, transform .25s;
+      height: 100%;
+    }
+    .project-card:hover {
+      border-color: rgba(124,92,252,.5);
+      transform: translateY(-5px);
+    }
+    .project-thumb {
+      background: var(--surface2);
+      font-size: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 140px;
+      border-bottom: 1px solid var(--border);
+    }
+    .project-body { padding: 1.5rem; }
+    .tag {
+      display: inline-block;
+      background: rgba(6, 75, 42, 0.12);
+      color: var(--accent2);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      padding: .2rem .65rem;
+      border-radius: 50px;
+      border: 1px solid rgba(83, 238, 194, 0.25);
+      margin-right: .4rem;
+      margin-bottom: .8rem;
+    }
+    .project-title {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: .5rem;
+    }
+    .project-desc { color: var(--muted); font-size: .9rem; margin-bottom: 1rem; }
+    .project-link {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: .9rem;
+      transition: color .2s;
+    }
+    .project-link:hover { color: var(--accent2); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--surface); }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .contact-icon {
+      width: 42px; height: 42px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-detail strong { display: block; font-size: .85rem; color: var(--text); margin-bottom: .1rem; }
+    .contact-detail { font-size: .9rem; color: var(--muted); }
+
+    /* ── FORM ── */
+    .contact-form .form-label { font-size: .85rem; color: var(--muted); margin-bottom: .4rem; }
+    .contact-form .form-control {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: .75rem 1rem;
+      font-family: var(--font-body);
+      transition: border-color .2s;
+    }
+    .contact-form .form-control::placeholder { color: rgba(136,136,168,.5); }
+    .contact-form .form-control:focus {
+      background: var(--bg);
+      color: var(--text);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124,92,252,.15);
+    }
+    .contact-form textarea.form-control { min-height: 140px; resize: vertical; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+    footer span { color: var(--accent); font-weight: 600; }
+
+    /* ── FADE-IN ── */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+[3/25/2026 12:09 AM] Thok Pisey: <!-- ── NAVBAR (Bootstrap) ── -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#hero">thok pisey<span>.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+        <ul class="navbar-nav gap-1">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-9 text-center">
+          <div class="hero-tag">Available for opportunities</div>
+          <h1 class="hero-title">
+            Hi, I'm Thok Pisey —<br>
+            <span class="highlight">Fresh &amp; Ready</span><br>
+            to Build.
+          </h1>
+          <p class="hero-desc mx-auto">
+            A passionate student and aspiring developer eager to turn ideas into reality. I love learning, creating, and solving problems through technology.
+          </p>
+          <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="#projects" class="btn btn-primary-custom">View My Work</a>
+            <a href="#contact" class="btn btn-outline-custom">Contact Me</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider"/>
+
+  <!-- ── ABOUT ── -->
+  <section id="about">
+    <div class="container">
+      <div class="fade-in mb-5">
+        <div class="section-label">Who I Am</div>
+        <div class="section-title">About Me</div>
+      </div>
+      <div class="row align-items-center g-5 fade-in">
+        <div class="col-md-4 text-center">
+          <div class="avatar-box">
+            <img src="pic1.jpg" width="500px"height="230px">
+            <div class="avatar-badge">Open to Work ✦</div>
+          </div>
+        </div>
+        <div class="col-md-8 about-text">
+          <p>Hey there! I'm <strong style="color:var(--text)">Thok Pisey</strong>, a dedicated student with a strong passion for technology and software development. I'm currently building my skills and looking for opportunities to grow and contribute.</p>
+          <p>I thrive on learning new things, whether it's picking up a new programming language, exploring data structures, or working on creative side projects. I believe every problem is just a puzzle waiting to be solved.</p>
+          <p>When I'm not coding, you'll find me exploring new tech trends, reading, or collaborating with fellow students on exciting ideas.</p>
+          <div class="row g-3 mt-2">
+            <div class="col-4">
+              <div class="stat-num">5+</div>
+              <div class="stat-label">Projects Done</div>
+            </div>
+            <div class="col-4">
+              <div class="stat-num">3+</div>
+              <div class="stat-label">Languages</div>
+            </div>
+            <div class="col-4">
+              <div class="stat-num">∞</div>
+              <div class="stat-label">Curiosity</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider"/>
+
+  <!-- ── SKILLS ── -->
+  <section id="skills">
+    <div class="container">
+      <div class="fade-in mb-5">
+        <div class="section-label">What I Know</div>
+        <div class="section-title">My Skills</div>
+      </div>
+      <div class="row g-4 fade-in">
+[3/25/2026 12:09 AM] Thok Pisey: <div class="col-sm-6 col-lg-4">
+          <div class="skill-card">
+            <div class="skill-icon"></div>
+            <div class="skill-name">HTML &amp; CSS</div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div>
+            <div class="skill-level">Intermediate</div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+          <div class="skill-card">
+            <div class="skill-icon">⚡️</div>
+            <div class="skill-name">Bootstrap</div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:65%"></div></div>
+            <div class="skill-level">Learning</div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+          <div class="skill-card">
+            <div class="skill-icon"></div>
+            <div class="skill-name">C#</div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:70%"></div></div>
+            <div class="skill-level">Intermediate</div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+          <div class="skill-card">
+            <div class="skill-icon"></div>
+            <div class="skill-name">SQL</div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:75%"></div></div>
+            <div class="skill-level">Intermediate</div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+          <div class="skill-card">
+            <div class="skill-icon"></div>
+            <div class="skill-name">React</div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:55%"></div></div>
+            <div class="skill-level">Beginner</div>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4">
+          <div class="skill-card">
+            <div class="skill-icon"></div>
+            <div class="skill-name">Git &amp; GitHub</div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:60%"></div></div>
+            <div class="skill-level">Beginner</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider"/>
+
+  <!-- ── PROJECTS ── -->
+  <section id="projects">
+    <div class="container">
+      <div class="fade-in mb-5">
+        <div class="section-label">What I've Built</div>
+        <div class="section-title">Projects</div>
+      </div>
+      <div class="row g-4 fade-in">
+
+        <div class="col-md-6 col-lg-4">
+          <div class="project-card">
+            <div class="project-thumb"></div>
+            <div class="project-body">
+              <span class="tag">SQL</span><span class="tag">Database</span>
+              <div class="project-title">Student Database System</div>
+              <p class="project-desc">Designed and queried a relational database to manage student records, grades, and enrollment using advanced SQL.</p>
+              <a href="#" class="project-link">View Code →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="project-card">
+            <div class="project-thumb"></div>
+            <div class="project-body">
+              <span class="tag">React</span><span class="tag">JSX</span>
+              <div class="project-title">ER Diagram Visualizer</div>
+              <p class="project-desc">Built a React component to visualize Entity-Relationship diagrams with crow's foot notation and clean styling.</p>
+              <a href="#" class="project-link">View Code →</a>
+            </div>
+          </div>
+        </div>
+[3/25/2026 12:09 AM] Thok Pisey: <div class="col-md-6 col-lg-4">
+          <div class="project-card">
+            <div class="project-thumb"></div>
+            <div class="project-body">
+              <span class="tag">C#</span><span class="tag">.NET</span>
+              <div class="project-title">C# Console App</div>
+              <p class="project-desc">Developed a console application in C# to find the maximum of multiple integer inputs using cascading conditional logic.</p>
+              <a href="#" class="project-link">View Code →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider"/>
+
+  <!-- ── CONTACT ── -->
+  <section id="contact">
+    <div class="container">
+      <div class="fade-in mb-5">
+        <div class="section-label">Let's Talk</div>
+        <div class="section-title">Contact Me</div>
+      </div>
+      <div class="row g-5 fade-in">
+
+        <div class="col-lg-5">
+          <p class="text-muted mb-4">I'm actively looking for internships, part-time roles, and collaborative projects. If you think we'd be a good fit — I'd love to hear from you!</p>
+
+          <div class="contact-item">
+            <div class="contact-icon"></div>
+            <div class="contact-detail">
+              <strong>Email</strong>
+              thokpisey@email.com
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"></div>
+            <div class="contact-detail">
+              <strong>GitHub</strong>
+              github.com/denn
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"></div>
+            <div class="contact-detail">
+              <strong>LinkedIn</strong>
+              linkedin.com/in/denn
+            </div>
+          </div>
+        </div>
+  <!-- ── FOOTER ── -->
+  <footer>
+    Designed &amp; built by <span>Thok Pisey</span> · 2025 · All rights reserved.
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle (includes Popper) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Scroll fade-in -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
